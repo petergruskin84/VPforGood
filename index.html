@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPforGood: Donor & Attendee Re-Engagement for Jewish Nonprofits</title>
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-deep: #12203a;
+    --gold: #c8a24a;
+    --gold-light: #e2c780;
+    --cream: #faf8f3;
+    --ink: #23262b;
+    --muted: #5b6470;
+    --line: #e5e0d3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Calibri, "Segoe UI", Georgia, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: Cambria, Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  a { color: inherit; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 0;
+  }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: Cambria, Georgia, serif; font-size: 1.4rem; letter-spacing: 0.5px; }
+  .logo span { color: var(--gold-light); }
+  nav a { color: #d9dce4; text-decoration: none; margin-left: 28px; font-size: 0.95rem; }
+  nav a:hover { color: var(--gold-light); }
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy-deep) !important;
+    padding: 12px 26px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.2px;
+  }
+  .cta-btn:hover { background: var(--gold-light); }
+  nav .cta-btn { margin-left: 28px; padding: 9px 18px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: white;
+    padding: 90px 0 100px;
+  }
+  .eyebrow {
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    color: white;
+    font-size: 3rem;
+    line-height: 1.15;
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: normal; }
+  .hero p.lede {
+    font-size: 1.2rem;
+    color: #d9dce4;
+    max-width: 620px;
+    margin-bottom: 36px;
+  }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .secondary-link { color: #d9dce4; text-decoration: underline; font-size: 0.95rem; }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  .section-label {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  h2.section-title { font-size: 2.1rem; margin-bottom: 20px; max-width: 700px; }
+  p.section-intro { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin-bottom: 48px; }
+
+  /* Problem section */
+  .problem { background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .problem-card {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 26px 28px;
+    border-radius: 2px;
+  }
+  .problem-card p { color: var(--muted); font-size: 1.02rem; }
+
+  /* Services */
+  .services-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .service-row {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .service-row .mark { color: var(--gold); font-size: 1.3rem; font-weight: 700; }
+  .service-row h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .service-row p { color: var(--muted); font-size: 0.98rem; }
+
+  .whats-next {
+    margin-top: 40px;
+    background: var(--navy);
+    color: white;
+    padding: 28px 32px;
+    border-radius: 6px;
+  }
+  .whats-next h3 { color: white; font-size: 1.15rem; margin-bottom: 8px; }
+  .whats-next p { color: #d9dce4; font-size: 0.98rem; }
+  .whats-next .tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+
+  /* Who we work with */
+  .fit { background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .fit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .fit-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .fit-card p { color: var(--muted); font-size: 0.96rem; }
+
+  /* Automation tracks */
+  .tracks { background: var(--cream); }
+  .track-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; }
+  .track-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 30px 26px;
+  }
+  .track-card .track-tag {
+    display: inline-block;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .track-card h3 { font-size: 1.15rem; margin-bottom: 10px; line-height: 1.3; }
+  .track-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+  .track-card ul { margin: 0; padding-left: 18px; }
+  .track-card li { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
+
+  /* Team */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 12px;
+  }
+  .team-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 32px;
+  }
+  .avatar {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: Cambria, Georgia, serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+  .team-card h3 { font-size: 1.25rem; margin-bottom: 2px; }
+  .team-card .role { color: var(--gold); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; }
+  .team-card p { color: var(--muted); font-size: 0.98rem; }
+
+  /* Closing CTA */
+  .closing {
+    background: var(--navy-deep);
+    color: white;
+    text-align: center;
+  }
+  .closing h2 { color: white; font-size: 2rem; max-width: 620px; margin: 0 auto 16px; }
+  .closing p { color: #d9dce4; max-width: 560px; margin: 0 auto 32px; font-size: 1.05rem; }
+
+  footer {
+    background: var(--navy-deep);
+    color: #9aa2b4;
+    padding: 28px 0;
+    font-size: 0.88rem;
+    border-top: 1px solid #2a3a5c;
+  }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+
+  /* Packages */
+  .packages { background: var(--cream); }
+  .package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .package-card { background: white; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 6px; padding: 30px 26px; display: flex; flex-direction: column; }
+  .package-card.featured { border-color: var(--navy); border-top-color: var(--gold); box-shadow: 0 6px 22px rgba(18,32,58,0.10); }
+  .package-num { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--gold-light); font-family: Cambria, Georgia, serif; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .package-card h3 { font-size: 1.2rem; margin-bottom: 10px; line-height: 1.3; min-height: 2.6em; }
+  .package-price { font-family: Cambria, Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--navy); }
+  .package-term { color: var(--gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin: 4px 0 18px; }
+  .package-card ul { margin: 0; padding-left: 18px; }
+  .package-card li { color: var(--muted); font-size: 0.94rem; margin-bottom: 8px; }
+  .scope-note { margin-top: 32px; background: white; border: 1px solid var(--line); border-radius: 6px; padding: 22px 26px; }
+  .scope-note h3 { font-size: 1.02rem; margin-bottom: 6px; }
+  .scope-note p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Selected work */
+  .selected-work { background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .work-card { background: var(--cream); border-radius: 6px; padding: 28px 24px; }
+  .work-card .track-tag { display: inline-block; color: var(--gold); text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.72rem; font-weight: 700; margin-bottom: 10px; }
+  .work-card h3 { font-size: 1.1rem; margin-bottom: 12px; line-height: 1.3; }
+  .work-card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 10px; }
+  .work-card strong { color: var(--navy); }
+
+  /* Value section */
+  .value-section { background: var(--navy-deep); color: white; }
+  .value-section .section-label { color: var(--gold-light); }
+  .value-section h2.section-title { color: white; }
+  .value-section p.section-intro { color: #c3c8d6; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+  .stat-card {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 26px 20px;
+    text-align: center;
+  }
+  .stat-card .stat-num { font-family: Cambria, Georgia, serif; font-size: 2.1rem; font-weight: 700; color: var(--gold-light); margin-bottom: 6px; }
+  .stat-card .stat-label { font-size: 0.85rem; color: #c3c8d6; line-height: 1.4; }
+  .value-table {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 30px 32px;
+    margin-bottom: 20px;
+  }
+  .value-table h3 { color: white; font-size: 1.15rem; margin-bottom: 6px; }
+  .value-table .value-sub { color: #c3c8d6; font-size: 0.92rem; margin-bottom: 20px; }
+  .value-row { display: grid; grid-template-columns: 1fr auto; padding: 14px 0; border-bottom: 1px solid #2a3a5c; align-items: center; }
+  .value-row:last-child { border-bottom: none; }
+  .value-row .value-yrs { color: #d9dce4; font-size: 0.98rem; }
+  .value-row .value-amt { font-family: Cambria, Georgia, serif; font-size: 1.3rem; font-weight: 700; color: var(--gold-light); }
+  .value-footnote { color: #8b93a8; font-size: 0.82rem; line-height: 1.5; margin-top: 18px; }
+
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .hero h1 { font-size: 2.1rem; }
+    .problem-grid, .fit-grid, .team-grid, .track-grid, .stat-grid, .package-grid, .work-grid { grid-template-columns: 1fr; }
+    .package-card h3 { min-height: 0; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">VPfor<span>Good</span></div>
+    <nav>
+      <a href="#services">What We Do</a>
+      <a href="#packages">Packages</a>
+      <a href="#team">About</a>
+      <a href="mailto:Hello@VPforGood.com?subject=20-Minute%20Discovery%20Call&body=Hi%20Jan%20and%20Peter%2C%0A%0AWe%27d%20like%20to%20book%20a%2020-minute%20discovery%20call.%0A%0AOrganization%20name%3A%0AContact%20name%3A%0AWhat%20we%27d%20most%20like%20to%20re-engage%20(past%20donors%2C%20past%20event%20attendees%2C%20both)%3A%0ABest%20times%20to%20talk%3A%0A%0AThanks!" class="cta-btn">Book a Discovery Call</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Donor Re-Engagement for Jewish Nonprofits</div>
+    <h1>Your next donors <em>may already be in your database.</em></h1>
+    <p class="lede">VPforGood helps nonprofits reconnect with past donors and program participants, increase recurring giving, and turn existing relationships into lasting financial support.</p>
+    <p class="lede" style="margin-top:-18px;">We develop the strategy, build the campaigns, and manage the execution, so your team can stay focused on its mission.</p>
+    <div class="hero-buttons">
+      <a href="mailto:Hello@VPforGood.com?subject=20-Minute%20Discovery%20Call&body=Hi%20Jan%20and%20Peter%2C%0A%0AWe%27d%20like%20to%20book%20a%2020-minute%20discovery%20call.%0A%0AOrganization%20name%3A%0AContact%20name%3A%0AWhat%20we%27d%20most%20like%20to%20re-engage%20(past%20donors%2C%20past%20event%20attendees%2C%20both)%3A%0ABest%20times%20to%20talk%3A%0A%0AThanks!" class="cta-btn">Book a 20-Minute Discovery Call →</a>
+      <a href="#packages" class="secondary-link">See packages</a>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <div class="section-label">The Opportunity</div>
+    <h2 class="section-title">Most nonprofits are sitting on a list they've never really used.</h2>
+    <p class="section-intro">Past donors. People who came to your last gala, shiur, mission trip, or program night. They gave you their email address once, and then heard nothing back. That's not a donor problem. It's an outreach problem, and it's fixable.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <p>Your team is stretched thin running programs, not campaigns, so email marketing keeps getting pushed to "someday."</p>
+      </div>
+      <div class="problem-card">
+        <p>Platforms like Constant Contact and Mailchimp are powerful, but nobody on staff has the time to actually learn them well.</p>
+      </div>
+      <div class="problem-card">
+        <p>Donor and attendee data feels sensitive (especially for a Jewish organization), so it often sits untouched rather than risk mishandling it.</p>
+      </div>
+      <div class="problem-card">
+        <p>Meanwhile, the people most likely to give again, attend again, or refer someone new are the ones you already know, and aren't talking to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value-section">
+  <div class="wrap">
+    <div class="section-label">The Math Behind It</div>
+    <h2 class="section-title">Your list isn't just contacts. It's revenue that hasn't been asked for yet.</h2>
+    <p class="section-intro">A donor's value isn't what they gave last time; it's what they'll give over the years they stay connected to you. Industry data on donor giving makes the gap clear.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">$3,607</div>
+        <div class="stat-label">Average lifetime value of a one-time donor</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$7,288</div>
+        <div class="stat-label">Average lifetime value of a recurring donor, more than double</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">79%</div>
+        <div class="stat-label">Annual retention for recurring donors, vs. 32% for one-time donors</div>
+      </div>
+    </div>
+
+    <div class="value-footnote" style="margin:-20px 0 32px;">Source: Neon One, 2026 Recurring Donor Report (2025 figures; transaction data from 4,107 nonprofits). Averages across all nonprofits in the study; your organization's numbers will differ.</div>
+
+    <div class="value-table">
+      <h3>What One Converted Donor Is Worth Over Time</h3>
+      <div class="value-sub">Based on a recurring gift of $72/month, held steady</div>
+      <div class="value-row">
+        <div class="value-yrs">Over 3 years</div>
+        <div class="value-amt">~$2,592</div>
+      </div>
+      <div class="value-row">
+        <div class="value-yrs">Over 5 years</div>
+        <div class="value-amt">~$4,320</div>
+      </div>
+      <div class="value-row">
+        <div class="value-yrs">Over 10 years</div>
+        <div class="value-amt">~$8,640</div>
+      </div>
+      <div class="value-footnote">Illustrative arithmetic: $72/month held steady, with no retention loss assumed. For reference, the same report puts the average recurring donor at roughly $938 per year, and their average time as a donor at 7.5–8 years. Actual results vary by organization and donor. Every donor converted from a single gift to a recurring one adds up to a meaningfully larger number than the gift in front of you.</div>
+    </div>
+
+    <div class="value-table">
+      <h3>Past Event & Program Attendees Follow the Same Path</h3>
+      <div class="value-sub">They just haven't been asked yet</div>
+      <p style="color:#d9dce4; font-size:0.95rem; line-height:1.6; margin:0;">An attendee doesn't need to be a stranger you're converting from scratch; they've already shown up once. The data above is the donor path they're a step away from joining: re-engage them around what they attended, and a portion naturally becomes your next round of one-time and recurring donors.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">We handle every part of re-engaging your list, so it's not one more thing on your plate.</h2>
+    <p class="section-intro">You keep working in whatever system you already use. We do the work around it.</p>
+
+    <div class="services-list">
+      <div class="service-row">
+        <div class="mark">✓</div>
+        <div>
+          <h3>Getting your list organized and protected</h3>
+          <p>We take your donor and attendee data (however messy or scattered it currently is) and get it clean, current, and ready to use, with careful data-security practices throughout given how sensitive donor and member information is for a Jewish organization.</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="mark">✓</div>
+        <div>
+          <h3>Working inside the platform you already use</h3>
+          <p>We work inside the tools you already have, such as Neon One, Mailchimp, and Constant Contact, and can scope other donor CRMs on request. Don't have a system yet? We'll help you choose and set one up.</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="mark">✓</div>
+        <div>
+          <h3>Planning the campaign</h3>
+          <p>We map out who should hear what, and when. Past donors, past attendees, and anyone in between get the message that actually fits them.</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="mark">✓</div>
+        <div>
+          <h3>Building the content</h3>
+          <p>We write and design every email, using tailored content and clean HTML formatting so it looks sharp on any device.</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="mark">✓</div>
+        <div>
+          <h3>Testing, compliance, and sending</h3>
+          <p>Every campaign is reviewed and tested before it reaches a single inbox, and every send follows proper opt-out protocols so your organization stays compliant and your list stays healthy. We manage the send and show you what happened: opens, clicks, and who re-engaged.</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="mark">✓</div>
+        <div>
+          <h3>Landing pages, when you need one</h3>
+          <p>Whether the goal is booking time with your donor relations team, promoting a program, or driving a specific ask, we can build a simple landing page to match.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="whats-next">
+      <div class="tag">Coming Soon</div>
+      <h3>Text message re-engagement</h3>
+      <p>Text often gets opened faster than email. Once your organization is ready, we can add SMS re-engagement alongside your email campaigns as a more complete outreach package.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tracks">
+  <div class="wrap">
+    <div class="section-label">Campaign Strategies</div>
+    <h2 class="section-title">Not one blast to everyone. Three campaign tracks, matched to where each person actually is.</h2>
+    <p class="section-intro">A past donor, a past event attendee, and someone who hasn't opened an email in a year all need a different message. We build and manage each track separately, so every send actually fits the person receiving it. The packages below explain how organizations engage us to run them.</p>
+    <div class="track-grid">
+      <div class="track-card">
+        <div class="track-tag">Track A</div>
+        <h3>Donor Re-Engagement &amp; Upgrades</h3>
+        <p>Segmented by where someone is in their giving relationship, not treated as one flat donor list.</p>
+        <ul>
+          <li>General stewardship for all donors</li>
+          <li>Giving-level upgrade asks, by tier</li>
+          <li>One-time donor → recurring donor (our top priority, and the highest-value shift for most organizations)</li>
+          <li>Recurring donor → higher recurring level</li>
+        </ul>
+      </div>
+      <div class="track-card">
+        <div class="track-tag">Track B</div>
+        <h3>Past Event &amp; Program Re-Engagement</h3>
+        <p>Triggered when someone attends an event or program, then goes quiet.</p>
+        <ul>
+          <li>"You came to X, so you might like Y" recommendations</li>
+          <li>Matched to their past interests, not a generic invite</li>
+          <li>Related content (articles, recordings) offered when there's no upcoming event yet</li>
+        </ul>
+      </div>
+      <div class="track-card">
+        <div class="track-tag">Track C</div>
+        <h3>Lapsed List Re-Engagement</h3>
+        <p>For subscribers who haven't opened or clicked anything in 6–12 months.</p>
+        <ul>
+          <li>One genuine, compelling reason to come back</li>
+          <li>A direct, honest "do you still want to hear from us?"</li>
+          <li>Clean suppression of true inactives, protecting your list's health</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" class="packages">
+  <div class="wrap">
+    <div class="section-label">How to Work With Us</div>
+    <h2 class="section-title">Three ways to engage, from a first campaign to a full growth partnership.</h2>
+    <p class="section-intro">Start with a focused pilot, or bring us in for ongoing strategy and execution. Prices shown are starting points; final scope is confirmed on a discovery call.</p>
+    <div class="package-grid">
+      <div class="package-card">
+        <div class="package-num">1</div>
+        <h3>Re-Engagement Pilot</h3>
+        <div class="package-price">Starting at $4,500</div>
+        <div class="package-term">One-time engagement &middot; 4&ndash;6 weeks</div>
+        <ul>
+          <li>Review donor data and identify one priority segment</li>
+          <li>Develop messaging and a 3&ndash;4-email sequence</li>
+          <li>Configure, test, and launch one campaign</li>
+          <li>Report on results and recommend next steps</li>
+        </ul>
+      </div>
+      <div class="package-card featured">
+        <div class="package-num">2</div>
+        <h3>Donor Growth Partnership</h3>
+        <div class="package-price">Starting at $3,500/month</div>
+        <div class="package-term">6-month engagement</div>
+        <ul>
+          <li>Monthly campaign strategy and calendar</li>
+          <li>Up to two targeted email campaigns per month</li>
+          <li>Donor segmentation and reactivation</li>
+          <li>Recurring-giving conversion campaign</li>
+          <li>Monthly reporting and strategy meeting</li>
+        </ul>
+      </div>
+      <div class="package-card">
+        <div class="package-num">3</div>
+        <h3>Strategic Revenue Growth Partner</h3>
+        <div class="package-price">Starting at $6,000/month</div>
+        <div class="package-term">6-month engagement</div>
+        <ul>
+          <li>Comprehensive donor lifecycle and retention strategy</li>
+          <li>Multiple segmented campaigns and automated journeys</li>
+          <li>Lapsed donor recovery and recurring donor upgrades</li>
+          <li>Event attendee-to-donor conversion</li>
+          <li>CRM workflow optimization recommendations</li>
+          <li>Executive reporting and strategic consultation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="scope-note">
+      <h3>What's priced separately</h3>
+      <p>Major CRM migrations, integrations, paid media, and website development are scoped and priced separately from the packages above. Third-party platform fees and message charges are not included.</p>
+    </div>
+  </div>
+</section>
+
+<section class="selected-work">
+  <div class="wrap">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">How we approach a campaign.</h2>
+    <p class="section-intro">Three sample campaign concepts showing our challenge-to-approach thinking. Client case studies and measurable results will be added here as engagements complete.</p>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="track-tag">Sample campaign &middot; Lapsed donors</div>
+        <h3>Winning back donors who gave and went quiet</h3>
+        <p><strong>Challenge:</strong> Past donors have heard nothing targeted in a year or more, and one generic appeal treats them all the same.</p>
+        <p><strong>Approach:</strong> Segment by last gift date and giving level, then run a short, story-led sequence with one clear ask.</p>
+        <p><strong>What we measure:</strong> Reactivation rate, revenue recovered, unsubscribes.</p>
+      </div>
+      <div class="work-card">
+        <div class="track-tag">Sample campaign &middot; Recurring giving</div>
+        <h3>Turning a one-time gift into a monthly one</h3>
+        <p><strong>Challenge:</strong> One-time donors are rarely asked to give monthly, even though recurring donors are retained at more than double the rate.</p>
+        <p><strong>Approach:</strong> A thank-you, a simple monthly-giving explanation, and a follow-up timed shortly after a second gift or event.</p>
+        <p><strong>What we measure:</strong> Recurring conversion rate and monthly revenue added.</p>
+      </div>
+      <div class="work-card">
+        <div class="track-tag">Sample campaign &middot; Event attendees</div>
+        <h3>Moving attendees toward a first gift</h3>
+        <p><strong>Challenge:</strong> People attend a program, enjoy it, and never hear a follow-up.</p>
+        <p><strong>Approach:</strong> A post-event note tied to what they attended, then a matched invitation to the next relevant program.</p>
+        <p><strong>What we measure:</strong> Repeat attendance, first-gift conversion, click-through.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fit">
+  <div class="wrap">
+    <div class="section-label">Who We Work With</div>
+    <h2 class="section-title">Built for Jewish organizations.</h2>
+    <div class="fit-grid">
+      <div class="fit-card">
+        <h3>You have a real list</h3>
+        <p>Past donors and past event or program attendees: people who already know your organization.</p>
+      </div>
+      <div class="fit-card">
+        <h3>You haven't worked it yet</h3>
+        <p>Little to no regular email marketing has gone out to that list, even though the interest is there.</p>
+      </div>
+      <div class="fit-card">
+        <h3>You care about doing it right</h3>
+        <p>You want more revenue and engagement, handled thoughtfully, with your community's trust in mind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Two market leaders, one focus: getting your list working for you.</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar">JG</div>
+        <h3>Jan</h3>
+        <div class="role">Nonprofit &amp; Community Strategy</div>
+        <p>A digital marketer with deep roots in the Jewish nonprofit world. Jan has worked with and for Jewish NGOs and community organizations, and understands both the mission-driven pace of nonprofit work and what it takes to get a donor or program audience to actually respond.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar">PG</div>
+        <h3>Peter</h3>
+        <div class="role">Strategy &amp; Operations</div>
+        <p>Wall Street macroeconomist, product manager, and strategy consultant. Systems thinker, great writer, and the operator behind the campaigns, building the systems, content, and infrastructure that make donor re-engagement run smoothly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Let's talk about what your list could do.</h2>
+    <p>Book a 20-minute discovery call. We'll talk through your donor and attendee lists, where the clearest opportunity is, and which engagement fits. No cost, no obligation.</p>
+    <a href="mailto:Hello@VPforGood.com?subject=20-Minute%20Discovery%20Call&body=Hi%20Jan%20and%20Peter%2C%0A%0AWe%27d%20like%20to%20book%20a%2020-minute%20discovery%20call.%0A%0AOrganization%20name%3A%0AContact%20name%3A%0AWhat%20we%27d%20most%20like%20to%20re-engage%20(past%20donors%2C%20past%20event%20attendees%2C%20both)%3A%0ABest%20times%20to%20talk%3A%0A%0AThanks!" class="cta-btn">Book a 20-Minute Discovery Call →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 VPforGood</div>
+    <div>Or email us directly: <a href="mailto:Hello@VPforGood.com">Hello@VPforGood.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
